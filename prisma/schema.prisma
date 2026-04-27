@@ -97,6 +97,7 @@ model User {
 // --------------------------------------------
 model Account {
   id             Int             @id @default(autoincrement())
+  externalId     String?         @unique
   userId         String
   name           String
   type           AccountType
@@ -142,6 +143,7 @@ model Category {
 // --------------------------------------------
 model CreditCard {
   id             Int             @id @default(autoincrement())
+  externalId     String?         @unique
   userId         String
   name           String
   limit          Decimal         @db.Decimal(10, 2)
@@ -181,6 +183,7 @@ model Invoice {
 // --------------------------------------------
 model Transaction {
   id              Int               @id @default(autoincrement())
+  externalId      String?           @unique
   userId          String
   type            TransactionType
   accountId       Int?
