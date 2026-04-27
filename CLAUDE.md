@@ -349,3 +349,25 @@ Este projeto utiliza o sistema de memória persistente do Claude Code em `~/.cla
 ### Formato
 
 Consultar instruções do sistema de memória para formato de arquivos e index (MEMORY.md).
+
+---
+
+## Integração com Vault Jarvis (Carlos)
+
+A partir de 2026-04-27, o user `tec.fontes1@gmail.com` (Carlos) é populado via push do vault Jarvis (`C:/cofre-obisidian-vault/jarvis/07-financas/data/`).
+
+**Worker:** `C:/projetos/jarvis-claude/scripts/finance-sync/myfinance-push.cjs`
+**Spec:** `docs/superpowers/specs/2026-04-27-vault-pierre-sync-design.md`
+**Plan:** `docs/superpowers/plans/2026-04-27-vault-pierre-sync.md`
+
+**Características:**
+- Read-only para esse user — UI exibe, não muta dados bancários
+- Idempotência via `Transaction.externalId`, `Account.externalId`, `CreditCard.externalId` (migration `20260427120000_add_external_id`)
+- Triggered automaticamente após `pierre-sync.cjs` se `MYFINANCE_DATABASE_URL` setado
+- Fatura-extra (Mastercard Rosemere) cria CreditCard virtual + Invoice por `invoiceMonth`
+
+**Re-sync manual:**
+```bash
+cd C:/projetos/jarvis-claude/scripts/finance-sync
+MYFINANCE_DATABASE_URL="mysql://app:6BDMr3TSjG@177.70.23.227:3306/myfinance" node myfinance-push.cjs
+```
